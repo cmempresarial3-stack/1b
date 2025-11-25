@@ -8,9 +8,31 @@
 
 ## ✅ STATUS ATUAL: 100% FUNCIONAL - PRONTO PARA BUILD
 
-### 🎉 REVISÃO COMPLETA E PROFUNDA CONCLUÍDA (Nov 25, 2025)
+### 🎉 REVISÃO COMPLETA E CORREÇÃO FINAL (Nov 25, 2025)
 
-**10 correções críticas aplicadas para eliminar todos os crashes:**
+**13 correções críticas aplicadas para eliminar todos os crashes e erros no Windows:**
+
+#### 🆕 CORREÇÕES MAIS RECENTES (Nov 25 - Tarde):
+
+**11. ✅ expo-speech INSTALADO**
+   - PROBLEMA: Pacote não estava instalado, causando erro no Windows
+   - IMPACTO: Metro Bundler falhava com "Unable to resolve expo-speech"
+   - SOLUÇÃO: `npm install expo-speech@~12.0.2` (versão compatível SDK 51)
+   - RESULTADO: TTS funcionando em bible-reader.tsx
+
+**12. ✅ VERSÕES DE DEPENDÊNCIAS CORRIGIDAS**
+   - PROBLEMA: react-native@0.74.7 e safe-area-context@4.14.1 incompatíveis
+   - IMPACTO: Warnings de incompatibilidade, possíveis crashes
+   - SOLUÇÃO: Instalado react-native@0.74.5 e safe-area-context@4.10.5
+   - RESULTADO: 100% compatível com Expo SDK 51
+
+**13. ✅ IMPORTS CORRIGIDOS EM devotional-view.tsx**
+   - PROBLEMA: Usava `../../contexts/` quando deveria ser `../contexts/`
+   - IMPACTO: Erro "Unable to resolve" no Windows local
+   - SOLUÇÃO: Corrigido para import correto `../contexts/ThemeContext`
+   - RESULTADO: Todos os imports resolvem corretamente
+
+#### ⚡ CORREÇÕES ANTERIORES (Mantidas):
 
 1. **✅ babel-plugin-module-resolver INSTALADO**
    - PROBLEMA: Plugin usado no babel.config.js mas não instalado
