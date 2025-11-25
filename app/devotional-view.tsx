@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../../contexts/ThemeContext';
-import { getTodayVerse } from '../../data/verses';
+import { useTheme } from '../contexts/ThemeContext';
+import { getTodayVerse } from '../data/verses';
 
 export default function DevotionalView() {
   const { isDark } = useTheme();
