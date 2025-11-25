@@ -1,9 +1,9 @@
 {
   "name": "verso-diario",
   "version": "1.0.0",
-  "main": "expo-router",
+  "main": "index.js",
   "scripts": {
-    "start": "expo start",
+    "start": "expo start -c",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web"
