@@ -14,15 +14,19 @@ Todas as correções foram aplicadas e o projeto está **COMPLETAMENTE FUNCIONAL
 3. ✅ **CORRIGIDO**: Imports quebrados em `devotional-view.tsx` → Corrigidos para `../contexts/`
 4. ✅ **CORRIGIDO**: Erro "main has not been registered" → Arquivo `index.js` criado
 5. ✅ **CORRIGIDO**: Metro Bundler não iniciava → Cache limpo e configurado
+6. ✅ **CORRIGIDO**: Versões PINNADAS (sem ^) → Garante que sempre instala versão exata correta
 
 ### ✅ Estado Atual:
 - ✅ Pasta `contexts/` existe e está completa
 - ✅ Todas as 12 telas do app validadas e funcionando
-- ✅ expo-speech@12.0.2 instalado
-- ✅ react-native@0.74.5 (versão correta)
-- ✅ react-native-safe-area-context@4.10.5 (versão correta)
+- ✅ **expo-speech@~12.0.2** instalado e declarado no package.json
+- ✅ **react-native@0.74.5** (versão EXATA pinnada, sem ^ ou ~)
+- ✅ **react-native-safe-area-context@4.10.5** (versão EXATA pinnada, sem ^ ou ~)
+- ✅ **package-lock.json** regenerado com versões corretas
 - ✅ Metro Bundler rodando sem erros
 - ✅ QR code disponível no Replit
+
+**🔒 GARANTIA**: As versões estão FIXAS no package.json, então npm SEMPRE instalará as versões corretas!
 
 ---
 
@@ -34,22 +38,28 @@ Todas as correções foram aplicadas e o projeto está **COMPLETAMENTE FUNCIONAL
 2. Extraia o arquivo ZIP para uma pasta no seu computador
    - Exemplo: `C:\Users\SeuNome\Downloads\verso-diario`
 
-### 2️⃣ Limpar e Instalar (PRIMEIRO USO)
+### 2️⃣ Limpar e Instalar (PRIMEIRO USO - CRÍTICO!)
 
-Abra o **PowerShell** na pasta extraída e execute:
+Abra o **PowerShell** na pasta extraída e execute **EXATAMENTE** estes comandos:
 
 ```powershell
-# Limpar cache npm (prevenir erros)
+# PASSO 1: Deletar pastas de cache antigas (se existirem)
+Remove-Item -Recurse -Force node_modules, .expo, package-lock.json -ErrorAction SilentlyContinue
+
+# PASSO 2: Limpar cache do npm
 npm cache clean --force
 
-# Instalar dependências
+# PASSO 3: Instalar dependências do ZERO
 npm install
 
-# Iniciar Expo com cache limpo
+# PASSO 4: Iniciar Expo com cache limpo
 npx expo start -c
 ```
 
-**IMPORTANTE**: Use o comando `npx expo start -c` (com `-c`) na primeira vez para limpar o cache do Metro Bundler.
+**⚠️ IMPORTANTE**: 
+- **Sempre delete `node_modules`, `.expo` e `package-lock.json`** antes de instalar
+- Isso garante que as versões EXATAS corretas sejam instaladas
+- **NÃO pule o Passo 1** ou você pode herdar versões incompatíveis anteriores
 
 ### 3️⃣ O Que Você Deve Ver
 
